@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ANAMBOU — Maison de Beauté</title>
+  <title>Bourchra-Services — Maison de Beauté</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Josefin+Sans:wght@200;300;400;600&display=swap" rel="stylesheet" />
   <style>
@@ -52,7 +52,6 @@
       position: fixed; top: 0; left: 0; right: 0; z-index: 800;
       display: flex; align-items: center; justify-content: space-between;
       padding: 28px 60px;
-      mix-blend-mode: normal;
       transition: all 0.4s;
     }
     nav.scrolled {
@@ -63,14 +62,18 @@
     }
     .nav-logo {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 26px;
+      font-size: 22px;
       font-weight: 300;
-      letter-spacing: 6px;
+      letter-spacing: 4px;
       color: var(--white);
       text-transform: uppercase;
       transition: color 0.4s;
+      text-decoration: none;
     }
     nav.scrolled .nav-logo { color: var(--black); }
+    .nav-right {
+      display: flex; align-items: center; gap: 32px;
+    }
     .nav-links {
       display: flex; gap: 36px; list-style: none;
     }
@@ -86,19 +89,55 @@
     nav.scrolled .nav-links a { color: var(--mid); }
     .nav-links a:hover { color: var(--gold); }
     .nav-cta {
-      font-size: 9px;
-      font-weight: 400;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
+      font-size: 9px !important;
+      font-weight: 400 !important;
+      letter-spacing: 2.5px !important;
       color: var(--gold) !important;
-      border: 1px solid rgba(201,168,76,0.5);
-      padding: 9px 22px;
-      border-radius: 0;
+      border: 1px solid rgba(201,168,76,0.5) !important;
+      padding: 9px 22px !important;
       transition: all 0.3s !important;
     }
     .nav-cta:hover {
       background: var(--gold) !important;
       color: var(--black) !important;
+    }
+
+    /* LANG TOGGLE */
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      border: 1px solid rgba(201,168,76,0.35);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .lang-btn {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 7px 13px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: rgba(255,255,255,0.4);
+      transition: all 0.25s;
+      line-height: 1;
+    }
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--black);
+    }
+    .lang-btn:not(.active):hover {
+      color: var(--gold);
+    }
+    nav.scrolled .lang-btn { color: rgba(10,8,4,0.35); }
+    nav.scrolled .lang-btn.active { color: var(--black); }
+    nav.scrolled .lang-btn:not(.active):hover { color: var(--gold-dk); }
+    .lang-sep {
+      width: 1px; height: 16px;
+      background: rgba(201,168,76,0.25);
     }
 
     /* HERO */
@@ -112,22 +151,16 @@
     }
     .hero-bg {
       position: absolute; inset: 0;
-      background: 
+      background:
         radial-gradient(ellipse 60% 80% at 70% 50%, rgba(201,168,76,0.12) 0%, transparent 60%),
         radial-gradient(ellipse 40% 60% at 30% 80%, rgba(201,168,76,0.06) 0%, transparent 50%),
         linear-gradient(135deg, #0a0804 0%, #1a130a 50%, #0d0b06 100%);
     }
-    /* Decorative golden circles */
-    .hero-circle {
-      position: absolute;
-      border-radius: 50%;
-      border: 1px solid rgba(201,168,76,0.15);
-    }
+    .hero-circle { position: absolute; border-radius: 50%; border: 1px solid rgba(201,168,76,0.15); }
     .hero-circle-1 { width: 600px; height: 600px; top: -100px; right: -150px; }
-    .hero-circle-2 { width: 400px; height: 400px; top: 50px; right: 0px; border-color: rgba(201,168,76,0.08); }
+    .hero-circle-2 { width: 400px; height: 400px; top: 50px; right: 0; border-color: rgba(201,168,76,0.08); }
     .hero-circle-3 { width: 200px; height: 200px; bottom: 100px; left: 60px; border-color: rgba(201,168,76,0.1); }
 
-    /* Grain overlay */
     .grain {
       position: fixed; inset: -50%;
       width: 200%; height: 200%;
@@ -136,11 +169,11 @@
       animation: grainShift 0.5s steps(2) infinite;
     }
     @keyframes grainShift {
-      0% { transform: translate(0,0); }
-      25% { transform: translate(-2%, -2%); }
-      50% { transform: translate(2%, 2%); }
-      75% { transform: translate(-1%, 3%); }
-      100% { transform: translate(3%, -1%); }
+      0%   { transform: translate(0,0); }
+      25%  { transform: translate(-2%,-2%); }
+      50%  { transform: translate(2%,2%); }
+      75%  { transform: translate(-1%,3%); }
+      100% { transform: translate(3%,-1%); }
     }
 
     .hero-content {
@@ -149,814 +182,250 @@
       max-width: 820px;
     }
     .hero-overline {
-      font-size: 9px;
-      font-weight: 300;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      padding-top:60px;
-      color: var(--gold);
+      font-size: 9px; font-weight: 300; letter-spacing: 5px;
+      text-transform: uppercase; color: var(--gold);
       margin-bottom: 28px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      opacity: 0;
-      animation: fadeUp 1s 0.3s forwards;
+      display: flex; align-items: center; gap: 14px;
+      opacity: 0; animation: fadeUp 1s 0.3s forwards;
+      padding-top:120px;
     }
-    .hero-overline::before {
-      content: '';
-      width: 40px; height: 1px;
-      background: var(--gold);
-      opacity: 0.6;
-    }
+    .hero-overline::before { content:''; width:40px; height:1px; background:var(--gold); opacity:0.6; }
+
     h1 {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(52px, 7vw, 96px);
-      font-weight: 300;
-      line-height: 1.02;
-      color: var(--white);
-      letter-spacing: -1px;
+      font-size: clamp(52px,7vw,96px);
+      font-weight: 300; line-height: 1.02;
+      color: var(--white); letter-spacing: -1px;
       margin-bottom: 30px;
-      opacity: 0;
-      animation: fadeUp 1s 0.5s forwards;
+      opacity: 0; animation: fadeUp 1s 0.5s forwards;
     }
-    h1 em {
-      font-style: italic;
-      color: var(--gold-lt);
-    }
+    h1 em { font-style: italic; color: var(--gold-lt); }
+
     .hero-sub {
-      font-size: 11px;
-      font-weight: 200;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.45);
-      margin-bottom: 52px;
-      line-height: 2;
-      max-width: 460px;
-      opacity: 0;
-      animation: fadeUp 1s 0.7s forwards;
+      font-size: 11px; font-weight: 200; letter-spacing: 2.5px;
+      text-transform: uppercase; color: rgba(255,255,255,0.45);
+      margin-bottom: 52px; line-height: 2; max-width: 460px;
+      opacity: 0; animation: fadeUp 1s 0.7s forwards;
     }
     .hero-acts {
       display: flex; gap: 18px; align-items: center;
-      opacity: 0;
-      animation: fadeUp 1s 0.9s forwards;
+      opacity: 0; animation: fadeUp 1s 0.9s forwards;
     }
     .btn-primary {
       display: inline-flex; align-items: center; gap: 10px;
-      background: var(--gold);
-      color: var(--black);
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      padding: 16px 36px;
-      text-decoration: none;
-      transition: all 0.35s;
+      background: var(--gold); color: var(--black);
+      font-size: 9px; font-weight: 600; letter-spacing: 3px;
+      text-transform: uppercase; padding: 16px 36px;
+      text-decoration: none; transition: all 0.35s;
     }
-    .btn-primary:hover {
-      background: var(--gold-lt);
-      transform: translateX(4px);
-    }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateX(4px); }
     .btn-ghost-hero {
-      font-size: 9px;
-      font-weight: 300;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.5);
-      text-decoration: none;
-      transition: color 0.3s;
-      border-bottom: 1px solid rgba(255,255,255,0.15);
-      padding-bottom: 2px;
+      font-size: 9px; font-weight: 300; letter-spacing: 3px;
+      text-transform: uppercase; color: rgba(255,255,255,0.5);
+      text-decoration: none; transition: color 0.3s;
+      border-bottom: 1px solid rgba(255,255,255,0.15); padding-bottom: 2px;
     }
     .btn-ghost-hero:hover { color: var(--gold); border-color: var(--gold); }
 
-    /* Hero floating product */
+    /* Hero bottle */
     .hero-visual {
-      position: absolute;
-      right: 60px; top: 50%; transform: translateY(-50%);
+      position: absolute; right: 60px; top: 50%; transform: translateY(-50%);
       width: 380px;
-      opacity: 0;
-      animation: fadeIn 1.4s 0.8s forwards;
+      opacity: 0; animation: fadeIn 1.4s 0.8s forwards;
     }
     .hero-visual-inner {
-      position: relative;
-      width: 100%; height: 520px;
+      position: relative; width: 100%; height: 520px;
       display: flex; align-items: center; justify-content: center;
     }
-    /* Abstract product silhouette */
     .product-silhouette {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0;
+      position: relative; display: flex; flex-direction: column; align-items: center;
       animation: floatY 5s ease-in-out infinite;
     }
-    @keyframes floatY {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
-    }
-    .bottle-cap {
-      width: 56px; height: 30px;
-      background: linear-gradient(135deg, #c9a84c, #8a6820);
-      border-radius: 6px 6px 0 0;
-      position: relative;
-    }
-    .bottle-cap::after {
-      content: '';
-      position: absolute;
-      bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 80%; height: 4px;
-      background: rgba(255,255,255,0.15);
-    }
-    .bottle-neck {
-      width: 42px; height: 50px;
-      background: linear-gradient(180deg, rgba(201,168,76,0.2), rgba(201,168,76,0.05));
-      border: 1px solid rgba(201,168,76,0.4);
-      backdrop-filter: blur(4px);
-    }
+    @keyframes floatY { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+    .bottle-cap { width:56px; height:30px; background:linear-gradient(135deg,#c9a84c,#8a6820); border-radius:6px 6px 0 0; position:relative; }
+    .bottle-cap::after { content:''; position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:80%; height:4px; background:rgba(255,255,255,0.15); }
+    .bottle-neck { width:42px; height:50px; background:linear-gradient(180deg,rgba(201,168,76,0.2),rgba(201,168,76,0.05)); border:1px solid rgba(201,168,76,0.4); }
     .bottle-body {
-      width: 130px; height: 280px;
-      background: linear-gradient(135deg,
-        rgba(30,22,12,0.9) 0%,
-        rgba(201,168,76,0.1) 40%,
-        rgba(30,22,12,0.85) 70%,
-        rgba(201,168,76,0.08) 100%);
-      border: 1px solid rgba(201,168,76,0.35);
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      backdrop-filter: blur(8px);
+      width:130px; height:280px;
+      background:linear-gradient(135deg,rgba(30,22,12,0.9) 0%,rgba(201,168,76,0.1) 40%,rgba(30,22,12,0.85) 70%,rgba(201,168,76,0.08) 100%);
+      border:1px solid rgba(201,168,76,0.35);
+      display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px;
+      position:relative;
     }
-    .bottle-body::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 15px; bottom: 0; width: 1px;
-      background: linear-gradient(180deg, transparent, rgba(201,168,76,0.25), transparent);
-    }
-    .bottle-brand {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      font-weight: 300;
-      letter-spacing: 4px;
-      color: var(--gold-lt);
-      text-transform: uppercase;
-    }
-    .bottle-line {
-      width: 60px; height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    }
-    .bottle-sub {
-      font-size: 7px;
-      letter-spacing: 3px;
-      color: rgba(201,168,76,0.55);
-      text-transform: uppercase;
-    }
-    .bottle-base {
-      width: 145px; height: 16px;
-      background: linear-gradient(135deg, #c9a84c, #8a6820);
-      border-radius: 0 0 4px 4px;
-    }
-    /* Glow under bottle */
-    .bottle-glow {
-      position: absolute;
-      bottom: 40px; left: 50%; transform: translateX(-50%);
-      width: 200px; height: 80px;
-      background: radial-gradient(ellipse, rgba(201,168,76,0.2) 0%, transparent 70%);
-      filter: blur(20px);
-    }
-    /* Floating label tags */
-    .float-tag {
-      position: absolute;
-      background: rgba(10,8,4,0.85);
-      border: 1px solid var(--border);
-      padding: 10px 16px;
-      backdrop-filter: blur(8px);
-    }
-    .float-tag-1 { right: 10px; top: 80px; animation: floatTag 4s 0.5s ease-in-out infinite; }
-    .float-tag-2 { left: -20px; bottom: 120px; animation: floatTag 4s 1.5s ease-in-out infinite; }
-    @keyframes floatTag {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-6px); }
-    }
-    .float-tag span {
-      display: block;
-      font-size: 8px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 3px;
-    }
-    .float-tag p {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 13px;
-      font-style: italic;
-      color: rgba(255,255,255,0.7);
-    }
+    .bottle-body::before { content:''; position:absolute; top:0; left:15px; bottom:0; width:1px; background:linear-gradient(180deg,transparent,rgba(201,168,76,0.25),transparent); }
+    .bottle-brand { font-family:'Cormorant Garamond',serif; font-size:15px; font-weight:300; letter-spacing:3px; color:var(--gold-lt); text-transform:uppercase; text-align:center; line-height:1.3; }
+    .bottle-line { width:60px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+    .bottle-sub { font-size:6px; letter-spacing:2px; color:rgba(201,168,76,0.55); text-transform:uppercase; text-align:center; }
+    .bottle-base { width:145px; height:16px; background:linear-gradient(135deg,#c9a84c,#8a6820); border-radius:0 0 4px 4px; }
+    .bottle-glow { position:absolute; bottom:40px; left:50%; transform:translateX(-50%); width:200px; height:80px; background:radial-gradient(ellipse,rgba(201,168,76,0.2) 0%,transparent 70%); filter:blur(20px); }
+    .float-tag { position:absolute; background:rgba(10,8,4,0.85); border:1px solid var(--border); padding:10px 16px; backdrop-filter:blur(8px); }
+    .float-tag-1 { right:10px; top:80px; animation:floatTag 4s 0.5s ease-in-out infinite; }
+    .float-tag-2 { left:-20px; bottom:120px; animation:floatTag 4s 1.5s ease-in-out infinite; }
+    @keyframes floatTag { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+    .float-tag span { display:block; font-size:8px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:3px; }
+    .float-tag p { font-family:'Cormorant Garamond',serif; font-size:13px; font-style:italic; color:rgba(255,255,255,0.7); }
 
-    /* Scroll indicator */
-    .scroll-hint {
-      position: absolute;
-      bottom: 36px; left: 60px;
-      display: flex; align-items: center; gap: 12px;
-      opacity: 0;
-      animation: fadeIn 1s 1.5s forwards;
-    }
-    .scroll-line {
-      width: 1px; height: 50px;
-      background: linear-gradient(180deg, rgba(201,168,76,0.6), transparent);
-      animation: scrollLine 1.5s ease-in-out infinite;
-    }
-    @keyframes scrollLine {
-      0% { transform: scaleY(0); transform-origin: top; }
-      50% { transform: scaleY(1); transform-origin: top; }
-      51% { transform: scaleY(1); transform-origin: bottom; }
-      100% { transform: scaleY(0); transform-origin: bottom; }
-    }
-    .scroll-text {
-      font-size: 8px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.3);
-      writing-mode: vertical-rl;
-    }
+    .scroll-hint { position:absolute; bottom:36px; left:60px; display:flex; align-items:center; gap:12px; opacity:0; animation:fadeIn 1s 1.5s forwards; }
+    .scroll-line { width:1px; height:50px; background:linear-gradient(180deg,rgba(201,168,76,0.6),transparent); animation:scrollLine 1.5s ease-in-out infinite; }
+    @keyframes scrollLine { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 51%{transform:scaleY(1);transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
+    .scroll-text { font-size:8px; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.3); writing-mode:vertical-rl; }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn  { from{opacity:0} to{opacity:1} }
 
-    /* MARQUEE / TICKER */
-    .marquee-wrap {
-      background: var(--black);
-      border-top: 1px solid rgba(201,168,76,0.15);
-      border-bottom: 1px solid rgba(201,168,76,0.15);
-      padding: 16px 0;
-      overflow: hidden;
-    }
-    .marquee-track {
-      display: inline-flex;
-      animation: marquee 28s linear infinite;
-      white-space: nowrap;
-    }
-    .marquee-item {
-      display: inline-flex; align-items: center; gap: 12px;
-      font-size: 9px;
-      font-weight: 300;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: rgba(201,168,76,0.55);
-      padding: 0 36px;
-    }
-    .marquee-item::before {
-      content: '◇';
-      font-size: 6px;
-      color: rgba(201,168,76,0.3);
-    }
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
+    /* MARQUEE */
+    .marquee-wrap { background:var(--black); border-top:1px solid rgba(201,168,76,0.15); border-bottom:1px solid rgba(201,168,76,0.15); padding:16px 0; overflow:hidden; }
+    .marquee-track { display:inline-flex; animation:marquee 28s linear infinite; white-space:nowrap; }
+    .marquee-item { display:inline-flex; align-items:center; gap:12px; font-size:9px; font-weight:300; letter-spacing:4px; text-transform:uppercase; color:rgba(201,168,76,0.55); padding:0 36px; }
+    .marquee-item::before { content:'◇'; font-size:6px; color:rgba(201,168,76,0.3); }
+    @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
 
     /* SECTIONS */
     section { padding: 110px 60px; }
     .wrap { max-width: 1200px; margin: 0 auto; }
-    .section-label {
-      font-size: 9px;
-      font-weight: 300;
-      letter-spacing: 5px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 18px;
-      display: flex; align-items: center; gap: 14px;
-    }
-    .section-label::after {
-      content: '';
-      flex: 1; max-width: 60px; height: 1px;
-      background: var(--gold); opacity: 0.4;
-    }
-    h2 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(34px, 4vw, 56px);
-      font-weight: 300;
-      line-height: 1.1;
-      letter-spacing: -0.5px;
-      color: var(--black);
-      margin-bottom: 16px;
-    }
-    h2 em { font-style: italic; color: var(--gold-dk); }
-    .lead {
-      font-size: 11px;
-      font-weight: 200;
-      letter-spacing: 1.5px;
-      line-height: 2.2;
-      color: var(--mid);
-      max-width: 480px;
-    }
+    .section-label { font-size:9px; font-weight:300; letter-spacing:5px; text-transform:uppercase; color:var(--gold); margin-bottom:18px; display:flex; align-items:center; gap:14px; }
+    .section-label::after { content:''; flex:1; max-width:60px; height:1px; background:var(--gold); opacity:0.4; }
+    h2 { font-family:'Cormorant Garamond',serif; font-size:clamp(34px,4vw,56px); font-weight:300; line-height:1.1; letter-spacing:-0.5px; color:var(--black); margin-bottom:16px; }
+    h2 em { font-style:italic; color:var(--gold-dk); }
+    .lead { font-size:11px; font-weight:200; letter-spacing:1.5px; line-height:2.2; color:var(--mid); max-width:480px; }
 
-    /* PHILOSOPHY SECTION */
-    #philosophy { background: var(--cream); }
-    .philosophy-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
-    }
-    .philosophy-visual {
-      position: relative;
-      height: 540px;
-    }
+    /* PHILOSOPHY */
+    #philosophy { background:var(--cream); }
+    .philosophy-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+    .philosophy-visual { position:relative; height:540px; }
     .philo-box-main {
-      position: absolute;
-      width: 72%; height: 78%;
-      right: 0; top: 0;
-      background: linear-gradient(135deg, #1a130a, #0d0b06);
-      display: flex; align-items: center; justify-content: center;
-      overflow: hidden;
+      position:absolute; width:72%; height:78%; right:0; top:0;
+      background:linear-gradient(135deg,#1a130a,#0d0b06);
+      display:flex; align-items:center; justify-content:center; overflow:hidden;
     }
-    .philo-box-main::after {
-      content: 'ÉLÉGANCE';
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 80px;
-      font-weight: 300;
-      color: rgba(201,168,76,0.07);
-      letter-spacing: 6px;
-      position: absolute;
-      white-space: nowrap;
-      transform: rotate(-15deg);
-    }
-    .philo-box-main-inner {
-      position: relative; z-index: 1;
-      text-align: center; padding: 30px;
-    }
-    .philo-icon {
-      width: 90px; height: 90px;
-      border: 1px solid rgba(201,168,76,0.3);
-      border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 20px;
-    }
-    .philo-icon svg { width: 36px; height: 36px; }
-    .philo-box-main-inner p {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      font-style: italic;
-      font-weight: 300;
-      color: rgba(255,255,255,0.7);
-      line-height: 1.6;
-    }
-    .philo-box-accent {
-      position: absolute;
-      bottom: 20px; left: 0;
-      width: 52%; height: 48%;
-      background: var(--gold);
-      display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      gap: 4px;
-    }
-    .philo-box-accent strong {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 52px;
-      font-weight: 300;
-      color: var(--black);
-      line-height: 1;
-    }
-    .philo-box-accent span {
-      font-size: 8px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: rgba(10,8,4,0.6);
-    }
-    .philosophy-text { padding: 20px 0; }
-    .philo-divider {
-      width: 40px; height: 1px;
-      background: var(--gold); opacity: 0.5;
-      margin: 30px 0;
-    }
-    .philo-values {
-      display: flex; flex-direction: column; gap: 0;
-      margin-top: 40px;
-    }
-    .philo-val {
-      display: flex; gap: 22px;
-      align-items: flex-start;
-      padding: 22px 0;
-      border-bottom: 1px solid rgba(201,168,76,0.12);
-    }
-    .philo-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 32px;
-      font-weight: 300;
-      color: rgba(201,168,76,0.25);
-      line-height: 1;
-      min-width: 38px;
-    }
-    .philo-val h4 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 18px;
-      font-weight: 400;
-      color: var(--black);
-      margin-bottom: 6px;
-      letter-spacing: 0.3px;
-    }
-    .philo-val p {
-      font-size: 10px;
-      font-weight: 200;
-      letter-spacing: 1px;
-      color: var(--mid);
-      line-height: 2;
-    }
+    .philo-box-main::after { content:'ÉLÉGANCE'; font-family:'Cormorant Garamond',serif; font-size:80px; font-weight:300; color:rgba(201,168,76,0.07); letter-spacing:6px; position:absolute; white-space:nowrap; transform:rotate(-15deg); }
+    .philo-box-main-inner { position:relative; z-index:1; text-align:center; padding:30px; }
+    .philo-icon { width:90px; height:90px; border:1px solid rgba(201,168,76,0.3); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 20px; }
+    .philo-icon svg { width:36px; height:36px; }
+    .philo-box-main-inner p { font-family:'Cormorant Garamond',serif; font-size:19px; font-style:italic; font-weight:300; color:rgba(255,255,255,0.7); line-height:1.6; }
+    .philo-box-accent { position:absolute; bottom:20px; left:0; width:52%; height:48%; background:var(--gold); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; }
+    .philo-box-accent strong { font-family:'Cormorant Garamond',serif; font-size:52px; font-weight:300; color:var(--black); line-height:1; }
+    .philo-box-accent span { font-size:8px; letter-spacing:3px; text-transform:uppercase; color:rgba(10,8,4,0.6); }
+    .philosophy-text { padding:20px 0; }
+    .philo-divider { width:40px; height:1px; background:var(--gold); opacity:0.5; margin:30px 0; }
+    .philo-values { display:flex; flex-direction:column; gap:0; margin-top:40px; }
+    .philo-val { display:flex; gap:22px; align-items:flex-start; padding:22px 0; border-bottom:1px solid rgba(201,168,76,0.12); }
+    .philo-num { font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:300; color:rgba(201,168,76,0.25); line-height:1; min-width:38px; }
+    .philo-val h4 { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:400; color:var(--black); margin-bottom:6px; letter-spacing:0.3px; }
+    .philo-val p { font-size:10px; font-weight:200; letter-spacing:1px; color:var(--mid); line-height:2; }
 
-    /* PRODUCTS SECTION */
-    #products { background: var(--white); }
-    .products-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 64px;
-    }
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2px;
-    }
-    .pcard {
-      position: relative;
-      overflow: hidden;
-      background: var(--black);
-      cursor: none;
-    }
-    .pcard-visual {
-      height: 420px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.6s ease;
-    }
-    .pcard:hover .pcard-visual { transform: scale(1.04); }
-    /* Product visual backgrounds */
-    .pcard:nth-child(1) .pcard-visual {
-      background: linear-gradient(145deg, #1a0f05, #2d1e0a);
-    }
-    .pcard:nth-child(2) .pcard-visual {
-      background: linear-gradient(145deg, #0d1215, #1a2530);
-    }
-    .pcard:nth-child(3) .pcard-visual {
-      background: linear-gradient(145deg, #150d0a, #291810);
-    }
-    .pcard-product {
-      position: relative; z-index: 1;
-      display: flex; flex-direction: column; align-items: center; gap: 0;
-      animation: floatY 6s ease-in-out infinite;
-    }
-    .pcard:nth-child(2) .pcard-product { animation-delay: 1s; }
-    .pcard:nth-child(3) .pcard-product { animation-delay: 2s; }
+    /* PRODUCTS */
+    #products { background:var(--white); }
+    .products-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:64px; }
+    .products-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+    .pcard { position:relative; overflow:hidden; background:var(--black); cursor:none; }
+    .pcard-visual { height:420px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; transition:transform 0.6s ease; }
+    .pcard:hover .pcard-visual { transform:scale(1.04); }
+    .pcard:nth-child(1) .pcard-visual { background:linear-gradient(145deg,#1a0f05,#2d1e0a); }
+    .pcard:nth-child(2) .pcard-visual { background:linear-gradient(145deg,#0d1215,#1a2530); }
+    .pcard:nth-child(3) .pcard-visual { background:linear-gradient(145deg,#150d0a,#291810); }
+    .pcard-product { position:relative; z-index:1; display:flex; flex-direction:column; align-items:center; gap:0; animation:floatY 6s ease-in-out infinite; }
+    .pcard:nth-child(2) .pcard-product { animation-delay:1s; }
+    .pcard:nth-child(3) .pcard-product { animation-delay:2s; }
+    .serum-cap { width:32px; height:18px; background:linear-gradient(135deg,var(--gold),var(--gold-dk)); border-radius:4px 4px 0 0; }
+    .serum-dropper { width:18px; height:40px; background:linear-gradient(180deg,rgba(201,168,76,0.3),transparent); border:1px solid rgba(201,168,76,0.2); margin:0 auto; }
+    .serum-body { width:70px; height:190px; background:linear-gradient(135deg,rgba(25,15,5,0.9),rgba(201,168,76,0.08),rgba(25,15,5,0.85)); border:1px solid rgba(201,168,76,0.3); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+    .serum-base { width:80px; height:10px; background:linear-gradient(135deg,var(--gold),var(--gold-dk)); }
+    .p-brand { font-family:'Cormorant Garamond',serif; font-size:11px; font-weight:300; letter-spacing:2px; color:var(--gold-lt); text-align:center; line-height:1.3; }
+    .p-line { width:34px; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+    .p-type { font-size:6px; letter-spacing:2.5px; color:rgba(201,168,76,0.45); text-transform:uppercase; }
+    .jar-lid { width:110px; height:22px; background:linear-gradient(135deg,var(--gold),var(--gold-dk)); border-radius:50% 50% 0 0 / 100% 100% 0 0; }
+    .jar-body { width:110px; height:80px; background:linear-gradient(135deg,rgba(25,15,5,0.9),rgba(201,168,76,0.08)); border:1px solid rgba(201,168,76,0.3); border-top:none; display:flex; align-items:center; justify-content:center; }
+    .oil-stopper { width:14px; height:24px; background:linear-gradient(135deg,var(--gold),var(--gold-dk)); border-radius:50% 50% 0 0; margin:0 auto; }
+    .oil-neck { width:28px; height:60px; background:linear-gradient(180deg,rgba(201,168,76,0.15),transparent); border:1px solid rgba(201,168,76,0.25); margin:0 auto; }
+    .oil-body { width:88px; height:200px; background:linear-gradient(135deg,rgba(10,8,4,0.85),rgba(201,168,76,0.12),rgba(10,8,4,0.8)); border:1px solid rgba(201,168,76,0.28); display:flex; align-items:center; justify-content:center; }
+    .oil-base { width:96px; height:12px; background:linear-gradient(135deg,var(--gold-dk),var(--gold)); }
+    .pcard-glow { position:absolute; bottom:0; left:50%; transform:translateX(-50%); width:160px; height:60px; background:radial-gradient(ellipse,rgba(201,168,76,0.18) 0%,transparent 70%); filter:blur(15px); }
+    .pcard-number { position:absolute; top:22px; left:24px; font-family:'Cormorant Garamond',serif; font-size:11px; font-weight:300; color:rgba(201,168,76,0.35); letter-spacing:2px; }
+    .pcard-info { padding:28px 30px; background:var(--white); border-top:1px solid rgba(201,168,76,0.12); }
+    .pcard-cat { font-size:8px; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:8px; }
+    .pcard-name { font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:400; color:var(--black); margin-bottom:6px; }
+    .pcard-desc { font-size:10px; font-weight:200; letter-spacing:1px; color:var(--mid); line-height:1.9; }
+    .pcard-hover-overlay { position:absolute; inset:0; background:rgba(10,8,4,0); display:flex; align-items:center; justify-content:center; transition:background 0.4s; }
+    .pcard:hover .pcard-hover-overlay { background:rgba(10,8,4,0.35); }
+    .pcard-discover { font-size:8px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold); padding:12px 28px; opacity:0; transition:opacity 0.4s; }
+    .pcard:hover .pcard-discover { opacity:1; }
 
-    /* Serum bottle */
-    .serum-cap { width: 32px; height: 18px; background: linear-gradient(135deg, var(--gold), var(--gold-dk)); border-radius: 4px 4px 0 0; }
-    .serum-dropper { width: 18px; height: 40px; background: linear-gradient(180deg, rgba(201,168,76,0.3), transparent); border: 1px solid rgba(201,168,76,0.2); margin: 0 auto; }
-    .serum-body { width: 70px; height: 190px; background: linear-gradient(135deg, rgba(25,15,5,0.9), rgba(201,168,76,0.08), rgba(25,15,5,0.85)); border: 1px solid rgba(201,168,76,0.3); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
-    .serum-base { width: 80px; height: 10px; background: linear-gradient(135deg, var(--gold), var(--gold-dk)); }
-    .p-brand { font-family: 'Cormorant Garamond', serif; font-size: 14px; font-weight: 300; letter-spacing: 3px; color: var(--gold-lt); }
-    .p-line { width: 34px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
-    .p-type { font-size: 6px; letter-spacing: 2.5px; color: rgba(201,168,76,0.45); text-transform: uppercase; }
-
-    /* Cream jar */
-    .jar-lid { width: 110px; height: 22px; background: linear-gradient(135deg, var(--gold), var(--gold-dk)); border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
-    .jar-body { width: 110px; height: 80px; background: linear-gradient(135deg, rgba(25,15,5,0.9), rgba(201,168,76,0.08)); border: 1px solid rgba(201,168,76,0.3); border-top: none; display: flex; align-items: center; justify-content: center; }
-
-    /* Oil bottle */
-    .oil-stopper { width: 14px; height: 24px; background: linear-gradient(135deg, var(--gold), var(--gold-dk)); border-radius: 50% 50% 0 0; margin: 0 auto; }
-    .oil-neck { width: 28px; height: 60px; background: linear-gradient(180deg, rgba(201,168,76,0.15), transparent); border: 1px solid rgba(201,168,76,0.25); margin: 0 auto; }
-    .oil-body { width: 88px; height: 200px; background: linear-gradient(135deg, rgba(10,8,4,0.85), rgba(201,168,76,0.12), rgba(10,8,4,0.8)); border: 1px solid rgba(201,168,76,0.28); display: flex; align-items: center; justify-content: center; }
-    .oil-base { width: 96px; height: 12px; background: linear-gradient(135deg, var(--gold-dk), var(--gold)); }
-
-    .pcard-glow {
-      position: absolute;
-      bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 160px; height: 60px;
-      background: radial-gradient(ellipse, rgba(201,168,76,0.18) 0%, transparent 70%);
-      filter: blur(15px);
-    }
-    .pcard-number {
-      position: absolute;
-      top: 22px; left: 24px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 11px;
-      font-weight: 300;
-      color: rgba(201,168,76,0.35);
-      letter-spacing: 2px;
-    }
-    .pcard-info {
-      padding: 28px 30px;
-      background: var(--white);
-      border-top: 1px solid rgba(201,168,76,0.12);
-    }
-    .pcard-cat {
-      font-size: 8px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 8px;
-    }
-    .pcard-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 20px;
-      font-weight: 400;
-      color: var(--black);
-      margin-bottom: 6px;
-    }
-    .pcard-desc {
-      font-size: 10px;
-      font-weight: 200;
-      letter-spacing: 1px;
-      color: var(--mid);
-      line-height: 1.9;
-    }
-    .pcard-hover-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(10,8,4,0.0);
-      display: flex; align-items: center; justify-content: center;
-      transition: background 0.4s;
-    }
-    .pcard:hover .pcard-hover-overlay { background: rgba(10,8,4,0.35); }
-    .pcard-discover {
-      font-size: 8px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      padding: 12px 28px;
-      opacity: 0;
-      transition: opacity 0.4s;
-    }
-    .pcard:hover .pcard-discover { opacity: 1; }
-
-    /* RITUAL BANNER */
-    #ritual {
-      background: var(--black);
-      padding: 120px 60px;
-      position: relative;
-      overflow: hidden;
-    }
-    #ritual::before {
-      content: '';
-      position: absolute; inset: 0;
-      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 65%);
-    }
-    .ritual-inner {
-      position: relative; z-index: 1;
-      text-align: center;
-      max-width: 700px;
-      margin: 0 auto;
-    }
-    #ritual h2 { color: var(--white); }
-    #ritual h2 em { color: var(--gold-lt); }
-    #ritual .lead { color: rgba(255,255,255,0.4); margin: 24px auto 52px; text-align: center; }
-    .ritual-steps {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1px;
-      background: rgba(201,168,76,0.1);
-      border: 1px solid rgba(201,168,76,0.1);
-      margin-top: 60px;
-    }
-    .rstep {
-      background: rgba(10,8,4,0.6);
-      padding: 40px 28px;
-      text-align: center;
-      transition: background 0.3s;
-    }
-    .rstep:hover { background: rgba(201,168,76,0.06); }
-    .rstep-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 48px;
-      font-weight: 300;
-      color: rgba(201,168,76,0.2);
-      line-height: 1;
-      margin-bottom: 14px;
-    }
-    .rstep h4 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 18px;
-      font-weight: 400;
-      color: rgba(255,255,255,0.8);
-      margin-bottom: 10px;
-    }
-    .rstep p {
-      font-size: 10px;
-      font-weight: 200;
-      letter-spacing: 1px;
-      color: rgba(255,255,255,0.3);
-      line-height: 2;
-    }
+    /* RITUAL */
+    #ritual { background:var(--black); padding:120px 60px; position:relative; overflow:hidden; }
+    #ritual::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(201,168,76,0.08) 0%,transparent 65%); }
+    .ritual-inner { position:relative; z-index:1; text-align:center; max-width:700px; margin:0 auto; }
+    #ritual h2 { color:var(--white); }
+    #ritual h2 em { color:var(--gold-lt); }
+    #ritual .lead { color:rgba(255,255,255,0.4); margin:24px auto 52px; text-align:center; }
+    .ritual-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(201,168,76,0.1); border:1px solid rgba(201,168,76,0.1); margin-top:60px; }
+    .rstep { background:rgba(10,8,4,0.6); padding:40px 28px; text-align:center; transition:background 0.3s; }
+    .rstep:hover { background:rgba(201,168,76,0.06); }
+    .rstep-num { font-family:'Cormorant Garamond',serif; font-size:48px; font-weight:300; color:rgba(201,168,76,0.2); line-height:1; margin-bottom:14px; }
+    .rstep h4 { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:400; color:rgba(255,255,255,0.8); margin-bottom:10px; }
+    .rstep p { font-size:10px; font-weight:200; letter-spacing:1px; color:rgba(255,255,255,0.3); line-height:2; }
 
     /* TESTIMONIAL */
-    #testimonial { background: var(--cream); text-align: center; }
-    .tst-quote {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(22px, 3vw, 36px);
-      font-style: italic;
-      font-weight: 300;
-      color: var(--black);
-      line-height: 1.55;
-      max-width: 680px;
-      margin: 0 auto 32px;
-    }
-    .tst-line {
-      width: 50px; height: 1px;
-      background: var(--gold); opacity: 0.5;
-      margin: 0 auto 18px;
-    }
-    .tst-author {
-      font-size: 9px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--mid);
-    }
+    #testimonial { background:var(--cream); text-align:center; }
+    .tst-quote { font-family:'Cormorant Garamond',serif; font-size:clamp(22px,3vw,36px); font-style:italic; font-weight:300; color:var(--black); line-height:1.55; max-width:680px; margin:0 auto 32px; }
+    .tst-line { width:50px; height:1px; background:var(--gold); opacity:0.5; margin:0 auto 18px; }
+    .tst-author { font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--mid); }
 
     /* CONTACT */
-    #contact { background: var(--black); }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: start;
-    }
-    #contact h2 { color: var(--white); }
-    #contact h2 em { color: var(--gold-lt); }
-    #contact .lead { color: rgba(255,255,255,0.35); }
-    .contact-details {
-      margin-top: 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .cdet {
-      display: flex; gap: 20px; align-items: flex-start;
-      padding: 22px 0;
-      border-bottom: 1px solid rgba(201,168,76,0.1);
-    }
-    .cdet-icon {
-      font-size: 9px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold);
-      min-width: 60px;
-      padding-top: 2px;
-    }
-    .cdet-val {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 18px;
-      font-weight: 300;
-      color: rgba(255,255,255,0.65);
-      line-height: 1.6;
-    }
-    .contact-form {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-    .cf-label {
-      font-size: 9px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 36px;
-    }
-    .fg {
-      margin-bottom: 20px;
-    }
-    .fg label {
-      display: block;
-      font-size: 8px;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: rgba(201,168,76,0.45);
-      margin-bottom: 10px;
-    }
-    .fg input, .fg select, .fg textarea {
-      width: 100%;
-      background: transparent;
-      border: none;
-      border-bottom: 1px solid rgba(201,168,76,0.2);
-      padding: 10px 0;
-      font-family: 'Josefin Sans', sans-serif;
-      font-size: 13px;
-      font-weight: 200;
-      color: rgba(255,255,255,0.7);
-      outline: none;
-      transition: border-color 0.3s;
-    }
-    .fg input:focus, .fg select:focus, .fg textarea:focus {
-      border-color: var(--gold);
-    }
-    .fg input::placeholder, .fg textarea::placeholder { color: rgba(255,255,255,0.2); }
-    .fg textarea { min-height: 80px; resize: none; }
-    .fg select option { background: var(--black); }
-    .fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .btn-submit {
-      display: inline-flex; align-items: center; gap: 12px;
-      background: var(--gold);
-      color: var(--black);
-      border: none;
-      font-family: 'Josefin Sans', sans-serif;
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      padding: 18px 42px;
-      cursor: none;
-      margin-top: 16px;
-      transition: all 0.35s;
-    }
-    .btn-submit:hover { background: var(--gold-lt); }
-    .form-ok {
-      display: none;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 18px;
-      font-style: italic;
-      color: var(--gold-lt);
-      margin-top: 16px;
-    }
+    #contact { background:var(--black); }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start; }
+    #contact h2 { color:var(--white); }
+    #contact h2 em { color:var(--gold-lt); }
+    #contact .lead { color:rgba(255,255,255,0.35); }
+    .contact-details { margin-top:48px; display:flex; flex-direction:column; gap:0; }
+    .cdet { display:flex; gap:20px; align-items:flex-start; padding:22px 0; border-bottom:1px solid rgba(201,168,76,0.1); }
+    .cdet-icon { font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); min-width:60px; padding-top:2px; }
+    .cdet-val { font-family:'Cormorant Garamond',serif; font-size:18px; font-weight:300; color:rgba(255,255,255,0.65); line-height:1.6; }
+    .contact-form { display:flex; flex-direction:column; gap:0; }
+    .cf-label { font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--gold); margin-bottom:36px; }
+    .fg { margin-bottom:20px; }
+    .fg label { display:block; font-size:8px; letter-spacing:2.5px; text-transform:uppercase; color:rgba(201,168,76,0.45); margin-bottom:10px; }
+    .fg input,.fg select,.fg textarea { width:100%; background:transparent; border:none; border-bottom:1px solid rgba(201,168,76,0.2); padding:10px 0; font-family:'Josefin Sans',sans-serif; font-size:13px; font-weight:200; color:rgba(255,255,255,0.7); outline:none; transition:border-color 0.3s; }
+    .fg input:focus,.fg select:focus,.fg textarea:focus { border-color:var(--gold); }
+    .fg input::placeholder,.fg textarea::placeholder { color:rgba(255,255,255,0.2); }
+    .fg textarea { min-height:80px; resize:none; }
+    .fg select option { background:var(--black); }
+    .fg-row { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .btn-submit { display:inline-flex; align-items:center; gap:12px; background:var(--gold); color:var(--black); border:none; font-family:'Josefin Sans',sans-serif; font-size:9px; font-weight:600; letter-spacing:3px; text-transform:uppercase; padding:18px 42px; cursor:none; margin-top:16px; transition:all 0.35s; }
+    .btn-submit:hover { background:var(--gold-lt); }
+    .form-ok { display:none; font-family:'Cormorant Garamond',serif; font-size:18px; font-style:italic; color:var(--gold-lt); margin-top:16px; }
 
     /* FOOTER */
-    footer {
-      background: var(--black);
-      border-top: 1px solid rgba(201,168,76,0.1);
-      padding: 40px 60px;
-    }
-    .footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .footer-logo {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 18px;
-      font-weight: 300;
-      letter-spacing: 5px;
-      color: rgba(255,255,255,0.3);
-      text-transform: uppercase;
-    }
-    .footer-copy {
-      font-size: 8px;
-      letter-spacing: 2px;
-      color: rgba(255,255,255,0.18);
-      text-transform: uppercase;
-    }
-    .footer-links {
-      display: flex; gap: 28px;
-    }
-    .footer-links a {
-      font-size: 8px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.2);
-      text-decoration: none;
-      transition: color 0.3s;
-    }
-    .footer-links a:hover { color: var(--gold); }
+    footer { background:var(--black); border-top:1px solid rgba(201,168,76,0.1); padding:40px 60px; }
+    .footer-inner { max-width:1200px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; }
+    .footer-logo { font-family:'Cormorant Garamond',serif; font-size:16px; font-weight:300; letter-spacing:4px; color:rgba(255,255,255,0.3); text-transform:uppercase; }
+    .footer-copy { font-size:8px; letter-spacing:2px; color:rgba(255,255,255,0.18); text-transform:uppercase; }
+    .footer-links { display:flex; gap:28px; }
+    .footer-links a { font-size:8px; letter-spacing:2px; text-transform:uppercase; color:rgba(255,255,255,0.2); text-decoration:none; transition:color 0.3s; }
+    .footer-links a:hover { color:var(--gold); }
 
     /* REVEAL */
-    .rv {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-    }
-    .rv.in { opacity: 1; transform: translateY(0); }
-    .d1 { transition-delay: 0.12s; }
-    .d2 { transition-delay: 0.24s; }
-    .d3 { transition-delay: 0.36s; }
+    .rv { opacity:0; transform:translateY(28px); transition:opacity 0.7s ease,transform 0.7s ease; }
+    .rv.in { opacity:1; transform:translateY(0); }
+    .d1{transition-delay:0.12s} .d2{transition-delay:0.24s} .d3{transition-delay:0.36s}
 
     /* RESPONSIVE */
-    @media (max-width: 900px) {
-      nav { padding: 20px 24px; }
-      nav.scrolled { padding: 14px 24px; }
-      .nav-links { display: none; }
-      section { padding: 72px 24px; }
-      #hero { padding: 0 24px; }
-      .hero-content { padding: 0; }
-      .hero-visual { display: none; }
-      .philosophy-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
-      .products-grid { grid-template-columns: 1fr; }
-      .pcard-visual { height: 320px; }
-      .ritual-steps { grid-template-columns: 1fr; }
-      .products-header { flex-direction: column; gap: 20px; align-items: flex-start; }
-      footer { padding: 28px 24px; }
-      .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
-      .fg-row { grid-template-columns: 1fr; }
+    @media(max-width:900px){
+      nav{padding:20px 24px} nav.scrolled{padding:14px 24px}
+      .nav-links{display:none}
+      section{padding:72px 24px}
+      #hero{padding:0 24px}
+      .hero-content{padding:0}
+      .hero-visual{display:none}
+      .philosophy-grid,.contact-grid{grid-template-columns:1fr;gap:48px}
+      .products-grid{grid-template-columns:1fr}
+      .pcard-visual{height:320px}
+      .ritual-steps{grid-template-columns:1fr}
+      .products-header{flex-direction:column;gap:20px;align-items:flex-start}
+      footer{padding:28px 24px}
+      .footer-inner{flex-direction:column;gap:16px;text-align:center}
+      .fg-row{grid-template-columns:1fr}
+      .lang-toggle{order:-1}
     }
   </style>
 </head>
@@ -968,13 +437,20 @@
 
   <!-- NAV -->
   <nav id="nav">
-    <a href="#" class="nav-logo">Anambou</a>
-    <ul class="nav-links">
-      <li><a href="#philosophy">Maison</a></li>
-      <li><a href="#products">Collections</a></li>
-      <li><a href="#ritual">Rituel</a></li>
-      <li><a href="#contact" class="nav-cta">Nous Contacter</a></li>
-    </ul>
+    <a href="#" class="nav-logo">Bourchra-Services</a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#philosophy" data-fr="Maison" data-en="House">Maison</a></li>
+        <li><a href="#products" data-fr="Collections" data-en="Collections">Collections</a></li>
+        <li><a href="#ritual" data-fr="Rituel" data-en="Ritual">Rituel</a></li>
+        <li><a href="#contact" class="nav-cta" data-fr="Nous Contacter" data-en="Contact Us">Nous Contacter</a></li>
+      </ul>
+      <div class="lang-toggle">
+        <button class="lang-btn active" id="btn-fr" onclick="setLang('fr')">FR</button>
+        <div class="lang-sep"></div>
+        <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
   </nav>
 
   <!-- HERO -->
@@ -983,17 +459,15 @@
     <div class="hero-circle hero-circle-1"></div>
     <div class="hero-circle hero-circle-2"></div>
     <div class="hero-circle hero-circle-3"></div>
-
     <div class="hero-content">
-      <div class="hero-overline">Maison de Beauté · Sénégal</div>
+      <div class="hero-overline" data-fr="Maison de Beauté · Sénégal" data-en="House of Beauty · Senegal">Maison de Beauté · Sénégal</div>
       <h1>sell ak taral<br /><em>cii anam bou</em><br />deupo ak talibe</h1>
-      <p class="hero-sub">Une beauté raffinée, née de l'héritage et de la terre. Des soins conçus pour sublimer chaque instant.</p>
+      <p class="hero-sub" data-fr="Une beauté raffinée, née de l'héritage et de la terre. Des soins conçus pour sublimer chaque instant." data-en="A refined beauty, born from heritage and the earth. Skincare crafted to elevate every moment.">Une beauté raffinée, née de l'héritage et de la terre. Des soins conçus pour sublimer chaque instant.</p>
       <div class="hero-acts">
-        <a href="#products" class="btn-primary">Découvrir la Collection →</a>
-        <a href="#philosophy" class="btn-ghost-hero">Notre Philosophie</a>
+        <a href="#products" class="btn-primary" data-fr="Découvrir la Collection →" data-en="Discover the Collection →">Découvrir la Collection →</a>
+        <a href="#philosophy" class="btn-ghost-hero" data-fr="Notre Philosophie" data-en="Our Philosophy">Notre Philosophie</a>
       </div>
     </div>
-
     <div class="hero-visual">
       <div class="hero-visual-inner">
         <div class="bottle-glow"></div>
@@ -1001,44 +475,43 @@
           <div class="bottle-cap"></div>
           <div class="bottle-neck"></div>
           <div class="bottle-body">
-            <span class="bottle-brand">ANAM</span>
+            <span class="bottle-brand">Bourchra<br/>Services</span>
             <div class="bottle-line"></div>
             <span class="bottle-sub">Maison de Beauté</span>
           </div>
           <div class="bottle-base"></div>
         </div>
         <div class="float-tag float-tag-1">
-          <span>Collection</span>
-          <p>Élixir Doré</p>
+          <span data-fr="Collection" data-en="Collection">Collection</span>
+          <p data-fr="Élixir Doré" data-en="Golden Elixir">Élixir Doré</p>
         </div>
         <div class="float-tag float-tag-2">
-          <span>Ingrédients</span>
-          <p>Huile de karité pur</p>
+          <span data-fr="Ingrédients" data-en="Ingredients">Ingrédients</span>
+          <p data-fr="Huile de karité pur" data-en="Pure shea butter oil">Huile de karité pur</p>
         </div>
       </div>
     </div>
-
     <div class="scroll-hint">
       <div class="scroll-line"></div>
-      <span class="scroll-text">Défiler</span>
+      <span class="scroll-text" data-fr="Défiler" data-en="Scroll">Défiler</span>
     </div>
   </section>
 
   <!-- MARQUEE -->
   <div class="marquee-wrap">
     <div class="marquee-track">
-      <span class="marquee-item">Beauté naturelle</span>
-      <span class="marquee-item">Karité & Argan</span>
-      <span class="marquee-item">Soin visage</span>
-      <span class="marquee-item">Luxe Sénégalais</span>
-      <span class="marquee-item">Parfums d'exception</span>
-      <span class="marquee-item">Huiles précieuses</span>
-      <span class="marquee-item">Beauté naturelle</span>
-      <span class="marquee-item">Karité & Argan</span>
-      <span class="marquee-item">Soin visage</span>
-      <span class="marquee-item">Luxe Sénégalais</span>
-      <span class="marquee-item">Parfums d'exception</span>
-      <span class="marquee-item">Huiles précieuses</span>
+      <span class="marquee-item" data-fr="Beauté naturelle" data-en="Natural beauty">Beauté naturelle</span>
+      <span class="marquee-item" data-fr="Karité & Argan" data-en="Shea & Argan">Karité & Argan</span>
+      <span class="marquee-item" data-fr="Soin visage" data-en="Facial care">Soin visage</span>
+      <span class="marquee-item" data-fr="Luxe Sénégalais" data-en="Senegalese Luxury">Luxe Sénégalais</span>
+      <span class="marquee-item" data-fr="Parfums d'exception" data-en="Exceptional fragrances">Parfums d'exception</span>
+      <span class="marquee-item" data-fr="Huiles précieuses" data-en="Precious oils">Huiles précieuses</span>
+      <span class="marquee-item" data-fr="Beauté naturelle" data-en="Natural beauty">Beauté naturelle</span>
+      <span class="marquee-item" data-fr="Karité & Argan" data-en="Shea & Argan">Karité & Argan</span>
+      <span class="marquee-item" data-fr="Soin visage" data-en="Facial care">Soin visage</span>
+      <span class="marquee-item" data-fr="Luxe Sénégalais" data-en="Senegalese Luxury">Luxe Sénégalais</span>
+      <span class="marquee-item" data-fr="Parfums d'exception" data-en="Exceptional fragrances">Parfums d'exception</span>
+      <span class="marquee-item" data-fr="Huiles précieuses" data-en="Precious oils">Huiles précieuses</span>
     </div>
   </div>
 
@@ -1055,39 +528,39 @@
                   <path d="M18 8 C13 12, 10 16, 10 22 C10 27, 13 30, 18 30 C23 30, 26 27, 26 22 C26 16, 23 12, 18 8Z" stroke="rgba(201,168,76,0.3)" stroke-width="0.5" fill="none"/>
                 </svg>
               </div>
-              <p>"La beauté véritable naît de l'authenticité et du soin apporté à chaque geste."</p>
+              <p data-fr='"La beauté véritable naît de l'authenticité et du soin apporté à chaque geste."' data-en='"True beauty is born from authenticity and the care given to every gesture."'>"La beauté véritable naît de l'authenticité et du soin apporté à chaque geste."</p>
             </div>
           </div>
           <div class="philo-box-accent">
             <strong>15+</strong>
-            <span>Années d'Expertise</span>
+            <span data-fr="Années d'Expertise" data-en="Years of Expertise">Années d'Expertise</span>
           </div>
         </div>
         <div class="philosophy-text rv d1">
-          <div class="section-label">Notre Philosophie</div>
-          <h2>L'Art de la<br /><em>Beauté Authentique</em></h2>
+          <div class="section-label" data-fr="Notre Philosophie" data-en="Our Philosophy">Notre Philosophie</div>
+          <h2 data-fr="L'Art de la<br /><em>Beauté Authentique</em>" data-en="The Art of<br /><em>Authentic Beauty</em>">L'Art de la<br /><em>Beauté Authentique</em></h2>
           <div class="philo-divider"></div>
-          <p class="lead">Anambou est née d'une conviction profonde : la beauté la plus éclatante est celle qui honore ses racines. Chaque formule est élaborée avec des ingrédients d'exception, choisis pour leur pureté et leur efficacité.</p>
+          <p class="lead" data-fr="Bourchra-Services est née d'une conviction profonde : la beauté la plus éclatante est celle qui honore ses racines. Chaque formule est élaborée avec des ingrédients d'exception, choisis pour leur pureté et leur efficacité." data-en="Bourchra-Services was born from a deep conviction: the most radiant beauty is the one that honours its roots. Every formula is crafted with exceptional ingredients, chosen for their purity and effectiveness.">Bourchra-Services est née d'une conviction profonde : la beauté la plus éclatante est celle qui honore ses racines. Chaque formule est élaborée avec des ingrédients d'exception, choisis pour leur pureté et leur efficacité.</p>
           <div class="philo-values">
             <div class="philo-val">
               <div class="philo-num">01</div>
               <div>
-                <h4>Ingrédients Purs</h4>
-                <p>Chaque ingredient est sélectionné à la source, avec le souci de la qualité et de la durabilité.</p>
+                <h4 data-fr="Ingrédients Purs" data-en="Pure Ingredients">Ingrédients Purs</h4>
+                <p data-fr="Chaque ingrédient est sélectionné à la source, avec le souci de la qualité et de la durabilité." data-en="Each ingredient is sourced directly, with the utmost care for quality and sustainability.">Chaque ingrédient est sélectionné à la source, avec le souci de la qualité et de la durabilité.</p>
               </div>
             </div>
             <div class="philo-val">
               <div class="philo-num">02</div>
               <div>
-                <h4>Savoir-Faire Artisanal</h4>
-                <p>Des formules élaborées avec précision, alliant tradition et innovation contemporaine.</p>
+                <h4 data-fr="Savoir-Faire Artisanal" data-en="Artisan Craftsmanship">Savoir-Faire Artisanal</h4>
+                <p data-fr="Des formules élaborées avec précision, alliant tradition et innovation contemporaine." data-en="Formulas crafted with precision, blending tradition and contemporary innovation.">Des formules élaborées avec précision, alliant tradition et innovation contemporaine.</p>
               </div>
             </div>
             <div class="philo-val">
               <div class="philo-num">03</div>
               <div>
-                <h4>Beauté Responsable</h4>
-                <p>Un engagement envers des pratiques éthiques et respectueuses de l'environnement.</p>
+                <h4 data-fr="Beauté Responsable" data-en="Responsible Beauty">Beauté Responsable</h4>
+                <p data-fr="Un engagement envers des pratiques éthiques et respectueuses de l'environnement." data-en="A commitment to ethical practices that respect both people and the environment.">Un engagement envers des pratiques éthiques et respectueuses de l'environnement.</p>
               </div>
             </div>
           </div>
@@ -1101,10 +574,10 @@
     <div class="wrap">
       <div class="products-header rv">
         <div>
-          <div class="section-label">Collections</div>
-          <h2>Soins <em>d'Exception</em></h2>
+          <div class="section-label" data-fr="Collections" data-en="Collections">Collections</div>
+          <h2 data-fr="Soins <em>d'Exception</em>" data-en="Exceptional <em>Care</em>">Soins <em>d'Exception</em></h2>
         </div>
-        <p class="lead" style="max-width:300px">Une sélection de soins luxueux, chacun conçu pour un rituel de beauté incomparable.</p>
+        <p class="lead" style="max-width:300px" data-fr="Une sélection de soins luxueux, chacun conçu pour un rituel de beauté incomparable." data-en="A curated selection of luxurious treatments, each designed for an incomparable beauty ritual.">Une sélection de soins luxueux, chacun conçu pour un rituel de beauté incomparable.</p>
       </div>
       <div class="products-grid">
         <div class="pcard rv">
@@ -1114,21 +587,21 @@
               <div class="serum-cap"></div>
               <div class="serum-dropper"></div>
               <div class="serum-body">
-                <span class="p-brand">ANAM</span>
+                <span class="p-brand">B·S</span>
                 <div class="p-line"></div>
-                <span class="p-type">Sérum</span>
+                <span class="p-type" data-fr="Sérum" data-en="Serum">Sérum</span>
               </div>
               <div class="serum-base"></div>
             </div>
             <div class="pcard-glow"></div>
             <div class="pcard-hover-overlay">
-              <span class="pcard-discover">Découvrir</span>
+              <span class="pcard-discover" data-fr="Découvrir" data-en="Discover">Découvrir</span>
             </div>
           </div>
           <div class="pcard-info">
-            <div class="pcard-cat">Soin Visage</div>
-            <div class="pcard-name">Élixir Lumineux</div>
-            <div class="pcard-desc">Sérum à l'huile de baobab et à l'extrait de néroli pour un éclat intense et durable.</div>
+            <div class="pcard-cat" data-fr="Soin Visage" data-en="Face Care">Soin Visage</div>
+            <div class="pcard-name" data-fr="Élixir Lumineux" data-en="Luminous Elixir">Élixir Lumineux</div>
+            <div class="pcard-desc" data-fr="Sérum à l'huile de baobab et à l'extrait de néroli pour un éclat intense et durable." data-en="Baobab oil serum with neroli extract for an intense and lasting radiance.">Sérum à l'huile de baobab et à l'extrait de néroli pour un éclat intense et durable.</div>
           </div>
         </div>
         <div class="pcard rv d1">
@@ -1138,21 +611,21 @@
               <div class="jar-lid"></div>
               <div class="jar-body">
                 <div style="text-align:center">
-                  <span class="p-brand">ANAM</span>
+                  <span class="p-brand">B·S</span>
                   <div class="p-line"></div>
-                  <span class="p-type">Crème</span>
+                  <span class="p-type" data-fr="Crème" data-en="Cream">Crème</span>
                 </div>
               </div>
             </div>
             <div class="pcard-glow"></div>
             <div class="pcard-hover-overlay">
-              <span class="pcard-discover">Découvrir</span>
+              <span class="pcard-discover" data-fr="Découvrir" data-en="Discover">Découvrir</span>
             </div>
           </div>
           <div class="pcard-info">
-            <div class="pcard-cat">Soin Corps</div>
-            <div class="pcard-name">Crème Royale Karité</div>
-            <div class="pcard-desc">Beurre de karité pur et huiles végétales précieuses pour une peau veloutée et nourrie.</div>
+            <div class="pcard-cat" data-fr="Soin Corps" data-en="Body Care">Soin Corps</div>
+            <div class="pcard-name" data-fr="Crème Royale Karité" data-en="Royal Shea Cream">Crème Royale Karité</div>
+            <div class="pcard-desc" data-fr="Beurre de karité pur et huiles végétales précieuses pour une peau veloutée et nourrie." data-en="Pure shea butter and precious botanical oils for velvety, deeply nourished skin.">Beurre de karité pur et huiles végétales précieuses pour une peau veloutée et nourrie.</div>
           </div>
         </div>
         <div class="pcard rv d2">
@@ -1163,22 +636,22 @@
               <div class="oil-neck"></div>
               <div class="oil-body">
                 <div style="text-align:center;padding:10px">
-                  <span class="p-brand" style="font-size:16px">ANAM</span>
+                  <span class="p-brand">B·S</span>
                   <div class="p-line"></div>
-                  <span class="p-type">Huile</span>
+                  <span class="p-type" data-fr="Huile" data-en="Oil">Huile</span>
                 </div>
               </div>
               <div class="oil-base"></div>
             </div>
             <div class="pcard-glow"></div>
             <div class="pcard-hover-overlay">
-              <span class="pcard-discover">Découvrir</span>
+              <span class="pcard-discover" data-fr="Découvrir" data-en="Discover">Découvrir</span>
             </div>
           </div>
           <div class="pcard-info">
-            <div class="pcard-cat">Beauté Précieuse</div>
-            <div class="pcard-name">Huile d'Or Argan</div>
-            <div class="pcard-desc">L'huile d'argan vierge la plus pure, enrichie de vitamines E pour sublimer cheveux et peau.</div>
+            <div class="pcard-cat" data-fr="Beauté Précieuse" data-en="Precious Beauty">Beauté Précieuse</div>
+            <div class="pcard-name" data-fr="Huile d'Or Argan" data-en="Golden Argan Oil">Huile d'Or Argan</div>
+            <div class="pcard-desc" data-fr="L'huile d'argan vierge la plus pure, enrichie de vitamines E pour sublimer cheveux et peau." data-en="The purest virgin argan oil, enriched with vitamin E to transform hair and skin.">L'huile d'argan vierge la plus pure, enrichie de vitamines E pour sublimer cheveux et peau.</div>
           </div>
         </div>
       </div>
@@ -1189,25 +662,25 @@
   <section id="ritual">
     <div class="wrap">
       <div class="ritual-inner rv">
-        <div class="section-label" style="justify-content:center; --after-flex:0">Le Rituel</div>
-        <h2>Le Rituel<br /><em>Anambou</em></h2>
-        <p class="lead">Trois étapes pour une beauté cérémonielle, chaque jour.</p>
-        <a href="#contact" class="btn-primary" style="margin: 0 auto">Commencer Votre Rituel →</a>
+        <div class="section-label" style="justify-content:center" data-fr="Le Rituel" data-en="The Ritual">Le Rituel</div>
+        <h2 data-fr="Le Rituel<br /><em>Bourchra-Services</em>" data-en="The<br /><em>Bourchra-Services</em> Ritual">Le Rituel<br /><em>Bourchra-Services</em></h2>
+        <p class="lead" data-fr="Trois étapes pour une beauté cérémonielle, chaque jour." data-en="Three steps for ceremonial beauty, every single day.">Trois étapes pour une beauté cérémonielle, chaque jour.</p>
+        <a href="#contact" class="btn-primary" style="margin:0 auto" data-fr="Commencer Votre Rituel →" data-en="Begin Your Ritual →">Commencer Votre Rituel →</a>
         <div class="ritual-steps">
           <div class="rstep">
             <div class="rstep-num">I</div>
-            <h4>Préparer</h4>
-            <p>Nettoyer et purifier la peau avec nos soins doux à l'extrait de fleurs naturelles.</p>
+            <h4 data-fr="Préparer" data-en="Prepare">Préparer</h4>
+            <p data-fr="Nettoyer et purifier la peau avec nos soins doux à l'extrait de fleurs naturelles." data-en="Cleanse and purify the skin with our gentle treatments enriched with natural flower extracts.">Nettoyer et purifier la peau avec nos soins doux à l'extrait de fleurs naturelles.</p>
           </div>
           <div class="rstep">
             <div class="rstep-num">II</div>
-            <h4>Nourrir</h4>
-            <p>Appliquer notre sérum précieux et laisser pénétrer les actifs bienfaisants en profondeur.</p>
+            <h4 data-fr="Nourrir" data-en="Nourish">Nourrir</h4>
+            <p data-fr="Appliquer notre sérum précieux et laisser pénétrer les actifs bienfaisants en profondeur." data-en="Apply our precious serum and allow the nourishing actives to absorb deeply into the skin.">Appliquer notre sérum précieux et laisser pénétrer les actifs bienfaisants en profondeur.</p>
           </div>
           <div class="rstep">
             <div class="rstep-num">III</div>
-            <h4>Sublimer</h4>
-            <p>Protéger et illuminer avec notre crème royale pour un teint parfait toute la journée.</p>
+            <h4 data-fr="Sublimer" data-en="Illuminate">Sublimer</h4>
+            <p data-fr="Protéger et illuminer avec notre crème royale pour un teint parfait toute la journée." data-en="Protect and illuminate with our royal cream for a flawless complexion all day long.">Protéger et illuminer avec notre crème royale pour un teint parfait toute la journée.</p>
           </div>
         </div>
       </div>
@@ -1217,10 +690,10 @@
   <!-- TESTIMONIAL -->
   <section id="testimonial">
     <div class="wrap rv">
-      <div class="section-label" style="justify-content:center">Témoignage</div>
-      <p class="tst-quote">"Anambou a transformé ma routine beauté. Les textures sont divines, les parfums envoûtants — c'est la définition même du luxe accessible."</p>
+      <div class="section-label" style="justify-content:center" data-fr="Témoignage" data-en="Testimonial">Témoignage</div>
+      <p class="tst-quote" data-fr="&ldquo;Bourchra-Services a transformé ma routine beauté. Les textures sont divines, les parfums envoûtants — c'est la définition même du luxe accessible.&rdquo;" data-en="&ldquo;Bourchra-Services transformed my beauty routine. The textures are divine, the scents enchanting — it is the very definition of accessible luxury.&rdquo;">"Bourchra-Services a transformé ma routine beauté. Les textures sont divines, les parfums envoûtants — c'est la définition même du luxe accessible."</p>
       <div class="tst-line"></div>
-      <p class="tst-author">Aminata D. — Cliente fidèle, Dakar</p>
+      <p class="tst-author" data-fr="Aminata D. — Cliente fidèle, Dakar" data-en="Aminata D. — Loyal Client, Dakar">Aminata D. — Cliente fidèle, Dakar</p>
     </div>
   </section>
 
@@ -1229,56 +702,56 @@
     <div class="wrap">
       <div class="contact-grid">
         <div class="rv">
-          <div class="section-label" style="--gold:rgba(201,168,76,0.7)">Nous Contacter</div>
-          <h2>Prenons<br /><em>Contact</em></h2>
-          <p class="lead">Pour toute question sur nos produits, commandes personnalisées ou partenariats, nous sommes à votre écoute.</p>
+          <div class="section-label" data-fr="Nous Contacter" data-en="Get in Touch">Nous Contacter</div>
+          <h2 data-fr="Prenons<br /><em>Contact</em>" data-en="Let's<br /><em>Connect</em>">Prenons<br /><em>Contact</em></h2>
+          <p class="lead" data-fr="Pour toute question sur nos produits, commandes personnalisées ou partenariats, nous sommes à votre écoute." data-en="For any question about our products, custom orders or partnerships, we are here to listen.">Pour toute question sur nos produits, commandes personnalisées ou partenariats, nous sommes à votre écoute.</p>
           <div class="contact-details">
             <div class="cdet">
-              <div class="cdet-icon">Tél</div>
+              <div class="cdet-icon" data-fr="Tél" data-en="Tel">Tél</div>
               <div class="cdet-val">+221 76 647 83 65</div>
             </div>
             <div class="cdet">
-              <div class="cdet-icon">Adresse</div>
+              <div class="cdet-icon" data-fr="Adresse" data-en="Address">Adresse</div>
               <div class="cdet-val">Mbour · Dakar<br />Sénégal</div>
             </div>
             <div class="cdet">
-              <div class="cdet-icon">Horaires</div>
-              <div class="cdet-val">Lun – Sam : 9h – 18h</div>
+              <div class="cdet-icon" data-fr="Horaires" data-en="Hours">Horaires</div>
+              <div class="cdet-val" data-fr="Lun – Sam : 9h – 18h" data-en="Mon – Sat: 9am – 6pm">Lun – Sam : 9h – 18h</div>
             </div>
           </div>
         </div>
         <div class="contact-form rv d1">
-          <div class="cf-label">Envoyer un Message</div>
+          <div class="cf-label" data-fr="Envoyer un Message" data-en="Send a Message">Envoyer un Message</div>
           <div class="fg-row">
             <div class="fg">
-              <label>Prénom</label>
-              <input type="text" placeholder="Votre prénom" id="f-prenom" />
+              <label data-fr="Prénom" data-en="First Name">Prénom</label>
+              <input type="text" id="f-prenom" data-placeholder-fr="Votre prénom" data-placeholder-en="Your first name" placeholder="Votre prénom" />
             </div>
             <div class="fg">
-              <label>Nom</label>
-              <input type="text" placeholder="Votre nom" id="f-nom" />
+              <label data-fr="Nom" data-en="Last Name">Nom</label>
+              <input type="text" id="f-nom" data-placeholder-fr="Votre nom" data-placeholder-en="Your last name" placeholder="Votre nom" />
             </div>
           </div>
           <div class="fg">
-            <label>Email</label>
-            <input type="email" placeholder="votre@email.com" id="f-email" />
+            <label data-fr="Email" data-en="Email">Email</label>
+            <input type="email" id="f-email" placeholder="votre@email.com" />
           </div>
           <div class="fg">
-            <label>Sujet</label>
+            <label data-fr="Sujet" data-en="Subject">Sujet</label>
             <select id="f-sujet">
-              <option value="">Choisir un sujet</option>
-              <option>Renseignement produit</option>
-              <option>Commande personnalisée</option>
-              <option>Partenariat / Distribution</option>
-              <option>Autre</option>
+              <option value="" data-fr="Choisir un sujet" data-en="Choose a subject">Choisir un sujet</option>
+              <option data-fr="Renseignement produit" data-en="Product enquiry">Renseignement produit</option>
+              <option data-fr="Commande personnalisée" data-en="Custom order">Commande personnalisée</option>
+              <option data-fr="Partenariat / Distribution" data-en="Partnership / Distribution">Partenariat / Distribution</option>
+              <option data-fr="Autre" data-en="Other">Autre</option>
             </select>
           </div>
           <div class="fg">
-            <label>Message</label>
-            <textarea placeholder="Votre message..." id="f-msg"></textarea>
+            <label data-fr="Message" data-en="Message">Message</label>
+            <textarea id="f-msg" data-placeholder-fr="Votre message..." data-placeholder-en="Your message..." placeholder="Votre message..."></textarea>
           </div>
-          <button class="btn-submit" onclick="submitForm()">Envoyer →</button>
-          <div class="form-ok" id="form-ok">Merci — nous vous répondrons dans les plus brefs délais.</div>
+          <button class="btn-submit" onclick="submitForm()" data-fr="Envoyer →" data-en="Send →">Envoyer →</button>
+          <div class="form-ok" id="form-ok" data-fr="Merci — nous vous répondrons dans les plus brefs délais." data-en="Thank you — we will get back to you shortly.">Merci — nous vous répondrons dans les plus brefs délais.</div>
         </div>
       </div>
     </div>
@@ -1287,18 +760,18 @@
   <!-- FOOTER -->
   <footer>
     <div class="footer-inner">
-      <div class="footer-logo">Anambou</div>
-      <div class="footer-copy">© 2025 Anambou · Maison de Beauté · Sénégal</div>
+      <div class="footer-logo">Bourchra-Services</div>
+      <div class="footer-copy" data-fr="© 2025 Bourchra-Services · Maison de Beauté · Sénégal" data-en="© 2025 Bourchra-Services · House of Beauty · Senegal">© 2025 Bourchra-Services · Maison de Beauté · Sénégal</div>
       <div class="footer-links">
-        <a href="#">Confidentialité</a>
-        <a href="#">Mentions légales</a>
-        <a href="#contact">Contact</a>
+        <a href="#" data-fr="Confidentialité" data-en="Privacy">Confidentialité</a>
+        <a href="#" data-fr="Mentions légales" data-en="Legal">Mentions légales</a>
+        <a href="#contact" data-fr="Contact" data-en="Contact">Contact</a>
       </div>
     </div>
   </footer>
 
   <script>
-    // Cursor
+    // ── CURSOR ──
     const cd = document.getElementById('cd'), cr = document.getElementById('cr');
     let mx=0, my=0, rx=0, ry=0;
     document.addEventListener('mousemove', e => {
@@ -1315,18 +788,18 @@
       el.addEventListener('mouseleave', () => { cr.style.transform='translate(-50%,-50%) scale(1)'; cr.style.opacity='.6'; });
     });
 
-    // Nav scroll
+    // ── NAV SCROLL ──
     window.addEventListener('scroll', () => {
       document.getElementById('nav').classList.toggle('scrolled', scrollY > 60);
     });
 
-    // Reveal
+    // ── REVEAL ──
     const obs = new IntersectionObserver(entries => {
       entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); } });
     }, { threshold: 0.1 });
     document.querySelectorAll('.rv').forEach(el => obs.observe(el));
 
-    // Smooth scroll
+    // ── SMOOTH SCROLL ──
     document.querySelectorAll('a[href^="#"]').forEach(a => {
       a.addEventListener('click', e => {
         const t = document.querySelector(a.getAttribute('href'));
@@ -1334,14 +807,56 @@
       });
     });
 
-    // Form
+    // ── FORM ──
     function submitForm() {
+      const lang = document.documentElement.lang;
       const prenom = document.getElementById('f-prenom').value.trim();
-      const email = document.getElementById('f-email').value.trim();
-      if (!prenom || !email) { alert('Veuillez entrer votre prénom et email.'); return; }
+      const email  = document.getElementById('f-email').value.trim();
+      if (!prenom || !email) {
+        alert(lang === 'en' ? 'Please enter your first name and email.' : 'Veuillez entrer votre prénom et email.');
+        return;
+      }
       ['f-prenom','f-nom','f-email','f-msg'].forEach(id => document.getElementById(id).value='');
-      document.getElementById('f-sujet').selectedIndex=0;
-      document.getElementById('form-ok').style.display='block';
+      document.getElementById('f-sujet').selectedIndex = 0;
+      const ok = document.getElementById('form-ok');
+      ok.textContent = ok.getAttribute('data-'+lang);
+      ok.style.display = 'block';
+    }
+
+    // ── LANGUAGE TOGGLE ──
+    let currentLang = 'fr';
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      // Toggle button styles
+      document.getElementById('btn-fr').classList.toggle('active', lang === 'fr');
+      document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+      // Update all elements with data-fr / data-en attributes
+      document.querySelectorAll('[data-fr][data-en]').forEach(el => {
+        const val = el.getAttribute('data-' + lang);
+        if (!val) return;
+
+        // Handle elements that contain HTML (h2 with <em>, etc.)
+        if (val.includes('<')) {
+          el.innerHTML = val;
+        } else {
+          // Don't overwrite input placeholders via textContent
+          if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+            const ph = el.getAttribute('data-placeholder-' + lang);
+            if (ph) el.placeholder = ph;
+          } else {
+            el.textContent = val;
+          }
+        }
+      });
+
+      // Handle select options separately
+      document.querySelectorAll('select option[data-fr]').forEach(opt => {
+        opt.textContent = opt.getAttribute('data-' + lang);
+      });
     }
   </script>
 </body>
